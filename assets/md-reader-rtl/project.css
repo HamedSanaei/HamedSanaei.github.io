@@ -116,6 +116,7 @@ html[dir="rtl"] main h2 { letter-spacing: 0; }
 .install a:not(.button) { color: #a4e7c9; }
 .install-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .install-copy > p, .real-preview figcaption { color: #c4d3dc; }
+.update-notes { display: grid; gap: .45rem; padding-inline-start: .85rem; margin-block-start: .95rem; border-inline-start: 2px solid #5b8b79; color: #c4d3dc; }
 .steps { display: grid; gap: .53rem; padding-inline-start: 1.35rem; margin-block: 1.2rem; }
 .steps li::marker { color: #a4e7c9; font-weight: 800; }
 .command { display: flex; align-items: center; gap: .6rem; padding: .6rem; border: 1px solid #456071; background: #0d1c29; border-radius: .55rem; }
@@ -125,7 +126,10 @@ html[dir="rtl"] main h2 { letter-spacing: 0; }
 .install :focus-visible { outline-color: #a4e7c9; }
 .install .button-primary { background: #a6e1c5; color: #0d2e25; }
 .install .button-primary:hover { background: #c7f6df; }
+.install .button-outline { color: #fff; background: transparent; border-color: #658092; }
+.install .button-outline:hover { background: #203748; }
 .install-links { gap: 1rem; }
+.install-resources { margin-block-start: .8rem; gap: .8rem 1.2rem; }
 .real-preview { inline-size: min(100%, 27rem); justify-self: center; }
 .screenshot { display: block; overflow: hidden; border: 1px solid #658092; border-radius: .8rem; background: #202328; }
 .screenshot img { inline-size: 100%; block-size: auto; aspect-ratio: .91; object-fit: cover; object-position: top; }

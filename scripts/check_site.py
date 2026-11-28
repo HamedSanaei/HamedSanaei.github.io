@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
-from md_reader_pages import REPOSITORY, VERSION, project_path, render_project_pages
+from md_reader_pages import MARKETPLACE, REPOSITORY, STABLE_VSIX, project_path, render_project_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("fa", "en", "de")
@@ -108,8 +108,12 @@ def check(root=ROOT):
         assert page.find("input", name="title") and page.find("textarea", name="body")
         assert page.find("a", href=f"{REPOSITORY}/issues/new?template=feature_request.md")
         assert page.find("a", href=f"{REPOSITORY}/issues/new?template=bug_report.md")
-        vsix = f"{REPOSITORY}/releases/download/v{VERSION}/md-reader-rtl-hs-{VERSION}.vsix"
-        assert page.find("a", href=vsix)
+        assert len(page.find("a", href=STABLE_VSIX)) == 2, f"Stable VSIX download buttons: {lang}"
+        assert len(page.find("a", href=MARKETPLACE)) == 2, f"Marketplace install buttons: {lang}"
+        assert page.find("a", href=f"{REPOSITORY}/releases")
+        assert f"{REPOSITORY}/releases/download/v" not in text, f"Pinned download: {lang}"
+        assert page.find("p", id="marketplace-updates") and page.find("p", id="vsix-updates")
+        assert "code --install-extension md-reader-rtl-hs-latest.vsix" in text
         for _, attrs in page.tags:
             for name in ("href", "src"):
                 value = attrs.get(name, "")
@@ -124,7 +128,8 @@ def check(root=ROOT):
         structured = json.loads(text[start:text.index("</script>", start)])
         assert structured["url"] == project_urls[lang] and structured["inLanguage"] == lang
         assert structured["mainEntity"]["@type"] == "SoftwareApplication"
-        assert structured["mainEntity"]["downloadUrl"] == vsix
+        assert structured["mainEntity"]["downloadUrl"] == STABLE_VSIX
+        assert structured["mainEntity"]["installUrl"] == MARKETPLACE
         assert structured["breadcrumb"]["itemListElement"][-1]["item"] == project_urls[lang]
         print(f"PASS {route}: localized SEO, assets, download and GitHub feedback")
     redirect = Page((root / "index.html").read_text(encoding="utf-8"))
