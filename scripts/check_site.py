@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
+from md_reader_pages import REPOSITORY, VERSION, project_path, render_project_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("fa", "en", "de")
@@ -45,17 +46,20 @@ def check(root=ROOT):
     host = cname.read_text(encoding="utf-8").strip() if cname.exists() else "hamedsanaei.github.io"
     base = f"https://{host}"
     expected = {lang: f"{base}/{lang}/" for lang in LANGUAGES}
+    project_routes = {lang: project_path(lang) for lang in ("fa", "en")}
+    project_urls = {lang: base + route for lang, route in project_routes.items()}
     for lang in LANGUAGES:
         text = (root / lang / "index.html").read_text(encoding="utf-8")
         page = Page(text)
         assert page.find("html", lang=lang, dir="rtl" if lang == "fa" else "ltr"), f"Incorrect lang/dir: {lang}"
         assert len(page.find("h1")) == 1, f"Expected one H1: {lang}"
         assert {tuple(links) for links in page.projects} == {
+            (project_routes["fa" if lang == "fa" else "en"], REPOSITORY),
             ("https://github.com/HamedSanaei/Vendora", "https://vendorashop.ir/"),
             ("https://github.com/HamedSanaei/cloud", "https://parserver.ir/"),
             ("https://github.com/HamedSanaei/telegram-media-downloader-bot", "https://t.me/DownloadKadeBot"),
             ("https://pluspremium.ir/",),
-        } and len(page.projects) == 4, f"Unexpected featured project links: {lang}"
+        } and len(page.projects) == 5, f"Unexpected featured project links: {lang}"
         for profile in ("https://t.me/Hamed_Sanaei", "https://x.com/hamedsan"):
             assert page.find("a", href=profile), f"Missing social profile: {lang}: {profile}"
         assert page.find("link", rel="canonical") == [{"rel": "canonical", "href": expected[lang]}], f"Canonical: {lang}"
@@ -88,13 +92,49 @@ def check(root=ROOT):
         if lang == "fa":
             assert '"name": "حامد ثنائی"' in text
         print(f"PASS {lang}: language, links, canonical, hreflang, metadata, structured data")
+    for route, generated in render_project_pages(base).items():
+        text = (root / route.strip("/") / "index.html").read_text(encoding="utf-8")
+        page = Page(text)
+        lang = route.split("/")[1]
+        assert text == generated, f"Rebuild the project page: {lang}"
+        assert page.find("html", lang=lang, dir="rtl" if lang == "fa" else "ltr")
+        assert len(page.find("h1")) == 1 and "noindex" not in text and "\ufffd" not in text
+        assert page.find("link", rel="canonical")[0]["href"] == project_urls[lang]
+        alternates = {a["hreflang"]: a["href"] for a in page.find("link", rel="alternate")}
+        assert alternates == {**project_urls, "x-default": project_urls["fa"]}
+        assert page.find("meta", property="og:url")[0]["content"] == project_urls[lang]
+        assert page.find("a", href=project_routes["en" if lang == "fa" else "fa"])
+        assert page.find("form", action=f"{REPOSITORY}/issues/new", method="get")
+        assert page.find("input", name="title") and page.find("textarea", name="body")
+        assert page.find("a", href=f"{REPOSITORY}/issues/new?template=feature_request.md")
+        assert page.find("a", href=f"{REPOSITORY}/issues/new?template=bug_report.md")
+        vsix = f"{REPOSITORY}/releases/download/v{VERSION}/md-reader-rtl-hs-{VERSION}.vsix"
+        assert page.find("a", href=vsix)
+        for _, attrs in page.tags:
+            for name in ("href", "src"):
+                value = attrs.get(name, "")
+                if value.startswith("/"):
+                    path = root / unquote(urlsplit(value).path).lstrip("/")
+                    assert (path / "index.html" if path.is_dir() else path).is_file(), value
+                if value.startswith("#"):
+                    assert any(item.get("id") == value[1:] for _, item in page.tags), value
+        social = urlsplit(page.find("meta", property="og:image")[0]["content"])
+        assert social.netloc == host and (root / social.path.lstrip("/")).is_file()
+        start = text.index('<script type="application/ld+json">') + len('<script type="application/ld+json">')
+        structured = json.loads(text[start:text.index("</script>", start)])
+        assert structured["url"] == project_urls[lang] and structured["inLanguage"] == lang
+        assert structured["mainEntity"]["@type"] == "SoftwareApplication"
+        assert structured["mainEntity"]["downloadUrl"] == vsix
+        assert structured["breadcrumb"]["itemListElement"][-1]["item"] == project_urls[lang]
+        print(f"PASS {route}: localized SEO, assets, download and GitHub feedback")
     redirect = Page((root / "index.html").read_text(encoding="utf-8"))
     assert redirect.find("meta", **{"http-equiv": "refresh", "content": "0; url=/fa/"})
     assert redirect.find("link", rel="canonical")[0]["href"] == expected["fa"]
     assert redirect.find("link", rel="icon", href="/favicon.png", sizes="96x96")
     sitemap = ET.parse(root / "sitemap.xml")
     urls = [e.text for e in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    assert len(urls) == 3 and set(urls) == set(expected.values())
+    expected_urls = set(expected.values()) | set(project_urls.values())
+    assert len(urls) == len(expected_urls) and set(urls) == expected_urls
     robots = (root / "robots.txt").read_text(encoding="utf-8")
     assert "Allow: /" in robots and f"Sitemap: {base}/sitemap.xml" in robots
     print(f"PASS default redirect, sitemap and robots on {base}")

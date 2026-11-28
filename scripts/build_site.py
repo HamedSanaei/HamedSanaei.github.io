@@ -11,6 +11,7 @@ import json
 import re
 from hashlib import sha256
 from pathlib import Path
+from md_reader_pages import render_project_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALES = {"fa": "fa_IR", "en": "en_US", "de": "de_DE"}
@@ -40,9 +41,9 @@ META = {
 FAVICON_LINK = '<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">'
 
 PROJECT_LABELS = {
-    "fa": {"source": "کد در گیت‌هاب", "site": "وب‌سایت", "bot": "ربات تلگرام"},
-    "en": {"source": "Source on GitHub", "site": "Website", "bot": "Telegram bot"},
-    "de": {"source": "Quellcode auf GitHub", "site": "Website", "bot": "Telegram-Bot"},
+    "fa": {"source": "کد در گیت‌هاب", "site": "وب‌سایت", "bot": "ربات تلگرام", "details": "معرفی و دانلود"},
+    "en": {"source": "Source on GitHub", "site": "Website", "bot": "Telegram bot", "details": "Overview and download"},
+    "de": {"source": "Quellcode auf GitHub", "site": "Website", "bot": "Telegram-Bot", "details": "Projektseite auf Englisch"},
 }
 
 
@@ -53,6 +54,10 @@ def render_projects(language):
 
     def links(project):
         result = '<div class="project-links">'
+        if detail := project.get("details", {}).get(language):
+            href = esc(detail["path"])
+            href_language = esc(detail["language"])
+            result += f'<a href="{href}" hreflang="{href_language}">{labels["details"]}</a>'
         if project.get("repository"):
             result += f'<a href="{esc(project["repository"])}" target="_blank" rel="noopener">{labels["source"]}</a>'
         if project.get("live"):
@@ -197,10 +202,12 @@ def build(domain=None):
     base = f"https://{host}"
     translations = json.loads((ROOT / "src/translations.json").read_text(encoding="utf-8"))
     # Render everything before writing so incomplete translations cannot leave half a build.
-    pages = {lang: render_page(lang, base, translations) for lang in LOCALES}
-    for lang, content in pages.items():
-        (ROOT / lang).mkdir(exist_ok=True)
-        (ROOT / lang / "index.html").write_text(content, encoding="utf-8")
+    pages = {f"/{lang}/": render_page(lang, base, translations) for lang in LOCALES}
+    pages.update(render_project_pages(base))
+    for route, content in pages.items():
+        directory = ROOT / route.strip("/")
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "index.html").write_text(content, encoding="utf-8")
     (ROOT / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -218,12 +225,12 @@ def build(domain=None):
 </body>
 </html>
 ''', encoding="utf-8")
-    urls = "\n".join(f"  <url><loc>{base}/{lang}/</loc></url>" for lang in LOCALES)
+    urls = "\n".join(f"  <url><loc>{base}{route}</loc></url>" for route in pages)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     if domain:
         cname.write_text(domain + "\n", encoding="utf-8")
-    print(f"Built /fa/, /en/, /de/ with Persian default on {base}")
+    print(f"Built {', '.join(pages)} with Persian default on {base}")
 
 
 if __name__ == "__main__":
