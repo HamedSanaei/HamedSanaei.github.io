@@ -59,11 +59,11 @@ $alternates
           <p class="hero-headline">$headline</p>
           <p class="hero-summary">$intro</p>
           <div class="actions">
-            <a class="button button-primary" href="$vsix">$download</a>
-            <a class="button button-outline" href="$repository">$source</a>
+            <a class="button button-primary" href="$marketplace">$install_marketplace</a>
+            <a class="button button-outline" href="$vsix">$download</a>
+            <a href="$repository">$source</a>
           </div>
           <ul class="project-meta">
-            <li><bdi dir="ltr">v$version</bdi> · $preview_release</li>
             <li>$requirements</li>
             <li>$license</li>
           </ul>
@@ -128,14 +128,22 @@ $alternates
         <div class="install-copy">
           <h2>$install_title</h2>
           <p>$install_intro</p>
+          <div class="update-notes">
+            <p id="marketplace-updates">$marketplace_updates</p>
+            <p id="vsix-updates">$vsix_updates</p>
+          </div>
           <ol class="steps"><li>$install_first</li><li>$install_second</li><li>$install_third</li></ol>
           <div class="command" dir="ltr">
-            <pre tabindex="0"><code id="install-command">code --install-extension md-reader-rtl-hs-$version.vsix</code></pre>
+            <pre tabindex="0"><code id="install-command">code --install-extension $vsix_filename</code></pre>
             <button type="button" class="copy" data-copied="$copied" data-unavailable="$copy_unavailable" hidden>$copy</button>
           </div>
           <p id="copy-result" role="status" class="sr-only"></p>
           <div class="actions install-links">
-            <a class="button button-primary" href="$vsix">$download</a>
+            <a class="button button-primary" href="$marketplace">$install_marketplace</a>
+            <a class="button button-outline" href="$vsix">$download</a>
+          </div>
+          <div class="actions install-resources">
+            <a href="$repository/releases">$all_releases</a>
             <a href="$repository/blob/main/docs/USER_GUIDE.md">$docs</a>
           </div>
         </div>

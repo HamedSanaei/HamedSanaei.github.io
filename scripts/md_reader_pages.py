@@ -9,7 +9,9 @@ from string import Template
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets/md-reader-rtl"
 REPOSITORY = "https://github.com/HamedSanaei/md-reader-rtl"
-VERSION = "0.2.2"
+VSIX_FILENAME = "md-reader-rtl-hs-latest.vsix"
+STABLE_VSIX = f"{REPOSITORY}/releases/latest/download/{VSIX_FILENAME}"
+MARKETPLACE = "https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs"
 LOCALES = {"fa": "fa_IR", "en": "en_US"}
 
 
@@ -33,7 +35,6 @@ def render_project_pages(base):
         for language, url in alternate_links.items()
     )
     image = f"{base}/assets/md-reader-rtl/social.png"
-    vsix = f"{REPOSITORY}/releases/download/v{VERSION}/md-reader-rtl-hs-{VERSION}.vsix"
     sample = (ASSETS / "atlas-guide.md").read_text(encoding="utf-8").rstrip()
     pages = {}
     for lang, locale in LOCALES.items():
@@ -49,8 +50,8 @@ def render_project_pages(base):
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Windows, macOS, Linux",
             "softwareRequirements": "Visual Studio Code Desktop 1.90+",
-            "softwareVersion": VERSION,
-            "downloadUrl": vsix,
+            "downloadUrl": STABLE_VSIX,
+            "installUrl": MARKETPLACE,
             "image": image,
             "license": f"{REPOSITORY}/blob/main/LICENSE",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -79,6 +80,7 @@ def render_project_pages(base):
             en_current=' aria-current="page"' if lang == "en" else "",
             fa_current=' aria-current="page"' if lang == "fa" else "",
             structured_data=json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c"),
-            version=VERSION, repository=REPOSITORY, vsix=vsix, sample_source=html.escape(sample),
+            repository=REPOSITORY, vsix=STABLE_VSIX, vsix_filename=VSIX_FILENAME,
+            marketplace=MARKETPLACE, sample_source=html.escape(sample),
         )
     return pages

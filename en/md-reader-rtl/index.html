@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://hamedsanaei.ir/assets/md-reader-rtl/social.png">
   <meta name="twitter:image:alt" content="Md Reader RTL, the Markdown extension for Persian, Arabic and English technical documents">
   <link rel="icon" href="/assets/md-reader-rtl/icon.png" type="image/png" sizes="256x256">
-  <link rel="stylesheet" href="/assets/md-reader-rtl/project.css?v=27706a02552e">
+  <link rel="stylesheet" href="/assets/md-reader-rtl/project.css?v=790220118da5">
   <script src="/assets/md-reader-rtl/project.js?v=ab4df0eb1e03" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,8 +45,8 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, macOS, Linux",
     "softwareRequirements": "Visual Studio Code Desktop 1.90+",
-    "softwareVersion": "0.2.2",
-    "downloadUrl": "https://github.com/HamedSanaei/md-reader-rtl/releases/download/v0.2.2/md-reader-rtl-hs-0.2.2.vsix",
+    "downloadUrl": "https://github.com/HamedSanaei/md-reader-rtl/releases/latest/download/md-reader-rtl-hs-latest.vsix",
+    "installUrl": "https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs",
     "image": "https://hamedsanaei.ir/assets/md-reader-rtl/social.png",
     "license": "https://github.com/HamedSanaei/md-reader-rtl/blob/main/LICENSE",
     "offers": {
@@ -108,11 +108,11 @@
           <p class="hero-headline">Markdown, in both directions.</p>
           <p class="hero-summary">Read Persian, Arabic and English technical documents in one preview. Keep prose, code, tables and diagrams readable when scripts meet on the same page.</p>
           <div class="actions">
-            <a class="button button-primary" href="https://github.com/HamedSanaei/md-reader-rtl/releases/download/v0.2.2/md-reader-rtl-hs-0.2.2.vsix">Download VSIX</a>
-            <a class="button button-outline" href="https://github.com/HamedSanaei/md-reader-rtl">Source code</a>
+            <a class="button button-primary" href="https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs">Install from Marketplace</a>
+            <a class="button button-outline" href="https://github.com/HamedSanaei/md-reader-rtl/releases/latest/download/md-reader-rtl-hs-latest.vsix">Download stable VSIX</a>
+            <a href="https://github.com/HamedSanaei/md-reader-rtl">Source code</a>
           </div>
           <ul class="project-meta">
-            <li><bdi dir="ltr">v0.2.2</bdi> · Preview release</li>
             <li>VS Code Desktop 1.90+</li>
             <li>MIT license</li>
           </ul>
@@ -200,15 +200,23 @@ $$</code></pre></div>
       <div class="site-width install-layout">
         <div class="install-copy">
           <h2>Open a document in VS Code</h2>
-          <p>Install the preview build from GitHub Releases, then open the sample or any Markdown file.</p>
-          <ol class="steps"><li>Download the VSIX and choose Install from VSIX in the VS Code Extensions menu.</li><li>Open a .md file and run Md Reader RTL: Open in Viewer from the Command Palette.</li><li>Use Edit Source to return to the Markdown beside the preview.</li></ol>
+          <p>Install from Visual Studio Marketplace, or download the latest stable VSIX from GitHub for manual installation.</p>
+          <div class="update-notes">
+            <p id="marketplace-updates">VS Code delivers Marketplace updates when automatic extension updates are enabled.</p>
+            <p id="vsix-updates">For a manual VSIX install, download and install the newer file yourself when a new GitHub release is available.</p>
+          </div>
+          <ol class="steps"><li>For manual installation, download the VSIX and choose Install from VSIX in the VS Code Extensions menu.</li><li>Open a .md file and run Md Reader RTL: Open in Viewer from the Command Palette.</li><li>Use Edit Source to return to the Markdown beside the preview.</li></ol>
           <div class="command" dir="ltr">
-            <pre tabindex="0"><code id="install-command">code --install-extension md-reader-rtl-hs-0.2.2.vsix</code></pre>
+            <pre tabindex="0"><code id="install-command">code --install-extension md-reader-rtl-hs-latest.vsix</code></pre>
             <button type="button" class="copy" data-copied="Copied" data-unavailable="Select and copy the command." hidden>Copy</button>
           </div>
           <p id="copy-result" role="status" class="sr-only"></p>
           <div class="actions install-links">
-            <a class="button button-primary" href="https://github.com/HamedSanaei/md-reader-rtl/releases/download/v0.2.2/md-reader-rtl-hs-0.2.2.vsix">Download VSIX</a>
+            <a class="button button-primary" href="https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs">Install from Marketplace</a>
+            <a class="button button-outline" href="https://github.com/HamedSanaei/md-reader-rtl/releases/latest/download/md-reader-rtl-hs-latest.vsix">Download stable VSIX</a>
+          </div>
+          <div class="actions install-resources">
+            <a href="https://github.com/HamedSanaei/md-reader-rtl/releases">All GitHub releases</a>
             <a href="https://github.com/HamedSanaei/md-reader-rtl/blob/main/docs/USER_GUIDE.md">Read the user guide</a>
           </div>
         </div>

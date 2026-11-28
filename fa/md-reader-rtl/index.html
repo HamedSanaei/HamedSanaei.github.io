@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://hamedsanaei.ir/assets/md-reader-rtl/social.png">
   <meta name="twitter:image:alt" content="Md Reader RTL، افزونهٔ مارک‌داون برای مستندات فارسی، عربی و انگلیسی">
   <link rel="icon" href="/assets/md-reader-rtl/icon.png" type="image/png" sizes="256x256">
-  <link rel="stylesheet" href="/assets/md-reader-rtl/project.css?v=27706a02552e">
+  <link rel="stylesheet" href="/assets/md-reader-rtl/project.css?v=790220118da5">
   <script src="/assets/md-reader-rtl/project.js?v=ab4df0eb1e03" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,8 +45,8 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, macOS, Linux",
     "softwareRequirements": "Visual Studio Code Desktop 1.90+",
-    "softwareVersion": "0.2.2",
-    "downloadUrl": "https://github.com/HamedSanaei/md-reader-rtl/releases/download/v0.2.2/md-reader-rtl-hs-0.2.2.vsix",
+    "downloadUrl": "https://github.com/HamedSanaei/md-reader-rtl/releases/latest/download/md-reader-rtl-hs-latest.vsix",
+    "installUrl": "https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs",
     "image": "https://hamedsanaei.ir/assets/md-reader-rtl/social.png",
     "license": "https://github.com/HamedSanaei/md-reader-rtl/blob/main/LICENSE",
     "offers": {
@@ -108,11 +108,11 @@
           <p class="hero-headline">مارک‌داون، در هر دو جهت.</p>
           <p class="hero-summary">مستندات فنی فارسی، عربی و انگلیسی را در یک پیش‌نمایش بخوانید. متن، کد، جدول و نمودار در سندهای دوزبانه خوانا می‌مانند.</p>
           <div class="actions">
-            <a class="button button-primary" href="https://github.com/HamedSanaei/md-reader-rtl/releases/download/v0.2.2/md-reader-rtl-hs-0.2.2.vsix">دانلود افزونه</a>
-            <a class="button button-outline" href="https://github.com/HamedSanaei/md-reader-rtl">کد منبع</a>
+            <a class="button button-primary" href="https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs">نصب از Marketplace</a>
+            <a class="button button-outline" href="https://github.com/HamedSanaei/md-reader-rtl/releases/latest/download/md-reader-rtl-hs-latest.vsix">دانلود VSIX پایدار</a>
+            <a href="https://github.com/HamedSanaei/md-reader-rtl">کد منبع</a>
           </div>
           <ul class="project-meta">
-            <li><bdi dir="ltr">v0.2.2</bdi> · نسخهٔ پیش‌نمایش</li>
             <li>نسخهٔ دسکتاپ VS Code از ۱٫۹۰ به بعد</li>
             <li>مجوز MIT</li>
           </ul>
@@ -200,15 +200,23 @@ $$</code></pre></div>
       <div class="site-width install-layout">
         <div class="install-copy">
           <h2>باز کردن سند در VS Code</h2>
-          <p>نسخهٔ پیش‌نمایش را از GitHub Releases نصب کنید و نمونه یا فایل مارک‌داون خودتان را باز کنید.</p>
-          <ol class="steps"><li>فایل VSIX را بگیرید و در بخش Extensions، گزینهٔ Install from VSIX را انتخاب کنید.</li><li>یک فایل ‎.md‎ باز کنید و در Command Palette فرمان Md Reader RTL: Open in Viewer را اجرا کنید.</li><li>با Edit Source به متن مارک‌داون در کنار پیش‌نمایش برگردید.</li></ol>
+          <p>افزونه را از Visual Studio Marketplace نصب کنید، یا برای نصب دستی آخرین فایل VSIX پایدار را از گیت‌هاب بگیرید.</p>
+          <div class="update-notes">
+            <p id="marketplace-updates">اگر به‌روزرسانی خودکار افزونه‌ها فعال باشد، VS Code نسخه‌های جدید Marketplace را دریافت می‌کند.</p>
+            <p id="vsix-updates">اگر افزونه را دستی با VSIX نصب کرده‌اید، بعد از انتشار نسخهٔ جدید در گیت‌هاب، فایل تازه را دانلود و نصب کنید.</p>
+          </div>
+          <ol class="steps"><li>برای نصب دستی، فایل VSIX را بگیرید و در بخش Extensions، گزینهٔ Install from VSIX را انتخاب کنید.</li><li>یک فایل ‎.md‎ باز کنید و در Command Palette فرمان Md Reader RTL: Open in Viewer را اجرا کنید.</li><li>با Edit Source به متن مارک‌داون در کنار پیش‌نمایش برگردید.</li></ol>
           <div class="command" dir="ltr">
-            <pre tabindex="0"><code id="install-command">code --install-extension md-reader-rtl-hs-0.2.2.vsix</code></pre>
+            <pre tabindex="0"><code id="install-command">code --install-extension md-reader-rtl-hs-latest.vsix</code></pre>
             <button type="button" class="copy" data-copied="کپی شد" data-unavailable="فرمان را انتخاب و کپی کنید." hidden>کپی</button>
           </div>
           <p id="copy-result" role="status" class="sr-only"></p>
           <div class="actions install-links">
-            <a class="button button-primary" href="https://github.com/HamedSanaei/md-reader-rtl/releases/download/v0.2.2/md-reader-rtl-hs-0.2.2.vsix">دانلود افزونه</a>
+            <a class="button button-primary" href="https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs">نصب از Marketplace</a>
+            <a class="button button-outline" href="https://github.com/HamedSanaei/md-reader-rtl/releases/latest/download/md-reader-rtl-hs-latest.vsix">دانلود VSIX پایدار</a>
+          </div>
+          <div class="actions install-resources">
+            <a href="https://github.com/HamedSanaei/md-reader-rtl/releases">همهٔ نسخه‌ها در گیت‌هاب</a>
             <a href="https://github.com/HamedSanaei/md-reader-rtl/blob/main/docs/USER_GUIDE.md">راهنمای کاربر</a>
           </div>
         </div>
