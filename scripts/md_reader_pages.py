@@ -18,7 +18,9 @@ def project_path(language):
 
 
 def file_version(name):
-    return sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
+    # Git may check out text assets with CRLF on Windows.
+    text = (ASSETS / name).read_text(encoding="utf-8")
+    return sha256(text.encode("utf-8")).hexdigest()[:12]
 
 
 def render_project_pages(base):
