@@ -1,6 +1,21 @@
 {
   "featured": [
     {
+      "name": "Md Reader RTL",
+      "repository": "https://github.com/HamedSanaei/md-reader-rtl",
+      "technologies": "VS Code · Markdown · RTL",
+      "details": {
+        "fa": {"path": "/fa/md-reader-rtl/", "language": "fa"},
+        "en": {"path": "/en/md-reader-rtl/", "language": "en"},
+        "de": {"path": "/en/md-reader-rtl/", "language": "en"}
+      },
+      "description": {
+        "en": "An open-source VS Code Markdown reader for Persian, Arabic and bilingual documents, with offline Mermaid, math and PDF export.",
+        "fa": "افزونهٔ متن‌باز VS Code برای خواندن مارک‌داون فارسی، عربی و دوزبانه با نمودار و فرمول آفلاین و خروجی PDF.",
+        "de": "Open-Source-Erweiterung für VS Code zum Lesen persischer, arabischer und zweisprachiger Markdown-Dokumente mit Offline-Diagrammen, Formeln und PDF-Ausgabe."
+      }
+    },
+    {
       "name": "Vendora",
       "repository": "https://github.com/HamedSanaei/Vendora",
       "live": "https://vendorashop.ir/",

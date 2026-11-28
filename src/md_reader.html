@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="$lang" dir="$direction">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <meta name="author" content="Hamed Sanaei">
+  <link rel="canonical" href="$canonical">
+$alternates
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hamed Sanaei">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:locale" content="$locale">
+  <meta property="og:locale:alternate" content="$other_locale">
+  <meta property="og:image" content="$social_image">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="$social_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$title">
+  <meta name="twitter:description" content="$description">
+  <meta name="twitter:image" content="$social_image">
+  <meta name="twitter:image:alt" content="$social_alt">
+  <link rel="icon" href="/assets/md-reader-rtl/icon.png" type="image/png" sizes="256x256">
+  <link rel="stylesheet" href="/assets/md-reader-rtl/project.css?v=$style_version">
+  <script src="/assets/md-reader-rtl/project.js?v=$script_version" defer></script>
+  <script type="application/ld+json">$structured_data</script>
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header class="site-banner">
+    <div class="site-width navigation">
+      <a class="brand" href="/$lang/">
+        <img src="/assets/md-reader-rtl/icon.png" width="36" height="36" alt="">
+        <span><bdi dir="ltr">Md Reader RTL</bdi><small>$portfolio</small></span>
+      </a>
+      <nav class="section-links" aria-label="$main_nav">
+        <a href="#overview">$overview</a>
+        <a href="#install">$install</a>
+        <a href="#feedback">$feedback</a>
+      </nav>
+      <nav class="language-switch" aria-label="$languages" dir="ltr">
+        <a href="/en/md-reader-rtl/" lang="en" hreflang="en"$en_current>EN</a>
+        <a href="/fa/md-reader-rtl/" lang="fa" hreflang="fa"$fa_current>فارسی</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="product-name">
+      <div class="site-width hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">$product_type</p>
+          <h1 id="product-name"><bdi dir="ltr">Md Reader RTL</bdi></h1>
+          <p class="hero-headline">$headline</p>
+          <p class="hero-summary">$intro</p>
+          <div class="actions">
+            <a class="button button-primary" href="$vsix">$download</a>
+            <a class="button button-outline" href="$repository">$source</a>
+          </div>
+          <ul class="project-meta">
+            <li><bdi dir="ltr">v$version</bdi> · $preview_release</li>
+            <li>$requirements</li>
+            <li>$license</li>
+          </ul>
+        </div>
+
+        <figure class="demo" aria-label="$demo_label">
+          <div class="workbench">
+            <div class="demo-top">
+              <div class="file-name" dir="ltr"><span aria-hidden="true">M↓</span> atlas-guide.md</div>
+              <div class="demo-tabs" role="tablist" aria-label="$demo_label" hidden>
+                <button type="button" role="tab" id="tab-preview" aria-selected="true" aria-controls="demo-preview">$show_preview</button>
+                <button type="button" role="tab" id="tab-source" aria-selected="false" aria-controls="demo-source" tabindex="-1">$open_source</button>
+              </div>
+            </div>
+            <div id="demo-preview" class="demo-content">
+              <aside class="demo-outline">
+                <p>$outline</p>
+                <ul>
+                  <li><a href="#sample-guide"><bdi dir="auto">$demo_section_a</bdi></a></li>
+                  <li><a href="#sample-flow"><bdi dir="auto">$demo_section_b</bdi></a></li>
+                  <li><a href="#sample-settings"><bdi dir="auto">$demo_section_c</bdi></a></li>
+                </ul>
+              </aside>
+              <div class="demo-document" lang="fa" dir="rtl">
+                <h2 id="sample-guide" tabindex="-1">راهنمای استقرار</h2>
+                <p>برای راه‌اندازی سرویس، فایل <code dir="ltr">config.json</code> را باز کنید و مقدار <code dir="ltr">PORT=8080</code> را بررسی کنید.</p>
+                <h3 id="sample-flow" tabindex="-1">جریان درخواست</h3>
+                <div class="flow" dir="ltr" aria-label="درخواست به درگاه API و سپس به صف می‌رود">
+                  <span lang="fa">درخواست</span><b aria-hidden="true">→</b><span>API</span><b aria-hidden="true">→</b><span>Queue</span>
+                </div>
+                <h3 id="sample-settings" tabindex="-1">تنظیمات سرویس</h3>
+                <table>
+                  <thead><tr><th scope="col">گزینه</th><th scope="col">مقدار</th></tr></thead>
+                  <tbody><tr><td><code dir="ltr">PORT</code></td><td><bdi dir="ltr">8080</bdi></td></tr>
+                  <tr><td><code dir="ltr">TIMEOUT</code></td><td><bdi dir="ltr">30s</bdi></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="demo-source" class="demo-source" dir="ltr" hidden><pre tabindex="0"><code>$sample_source</code></pre></div>
+            <div class="demo-status" dir="ltr"><span>Markdown</span><span>UTF-8</span><span>RTL / LTR</span></div>
+          </div>
+          <figcaption>$demo_caption <a href="/assets/md-reader-rtl/atlas-guide.md" download>$download_sample</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="site-width features" aria-labelledby="features-heading">
+      <div class="section-intro">
+        <h2 id="features-heading">$features_title</h2>
+        <p>$features_intro</p>
+      </div>
+      <div class="feature-grid">
+        <article><div class="feature-mark" aria-hidden="true" dir="ltr">RTL ↔ LTR</div><h3>$feature_rtl</h3><p>$feature_rtl_text</p></article>
+        <article><div class="feature-mark" aria-hidden="true" dir="ltr">{ } → ƒ</div><h3>$feature_technical</h3><p>$feature_technical_text</p></article>
+        <article><div class="feature-mark" aria-hidden="true">⌕</div><h3>$feature_navigation</h3><p>$feature_navigation_text</p></article>
+        <article><div class="feature-mark" aria-hidden="true" dir="ltr">PDF</div><h3>$feature_pdf</h3><p>$feature_pdf_text</p></article>
+      </div>
+    </section>
+
+    <section class="install" id="install">
+      <div class="site-width install-layout">
+        <div class="install-copy">
+          <h2>$install_title</h2>
+          <p>$install_intro</p>
+          <ol class="steps"><li>$install_first</li><li>$install_second</li><li>$install_third</li></ol>
+          <div class="command" dir="ltr">
+            <pre tabindex="0"><code id="install-command">code --install-extension md-reader-rtl-hs-$version.vsix</code></pre>
+            <button type="button" class="copy" data-copied="$copied" data-unavailable="$copy_unavailable" hidden>$copy</button>
+          </div>
+          <p id="copy-result" role="status" class="sr-only"></p>
+          <div class="actions install-links">
+            <a class="button button-primary" href="$vsix">$download</a>
+            <a href="$repository/blob/main/docs/USER_GUIDE.md">$docs</a>
+          </div>
+        </div>
+        <figure class="real-preview">
+          <a class="screenshot" href="/assets/md-reader-rtl/dark.png">
+            <img src="/assets/md-reader-rtl/dark.png" width="819" height="1248" alt="$screenshot_alt" loading="lazy" decoding="async">
+          </a>
+          <figcaption><span>$screenshot_caption</span><a href="/assets/md-reader-rtl/light.png">$light</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="site-width contribute" id="feedback">
+      <div class="contribute-text">
+        <h2>$contribute_title</h2>
+        <p>$contribute_intro</p>
+        <div class="contribute-links">
+          <a href="$repository/issues/new?template=feature_request.md">$feature_request</a>
+          <a href="$repository/issues/new?template=bug_report.md">$report_bug</a>
+          <a href="$repository/blob/main/CONTRIBUTING.md">$contributor_guide</a>
+          <a href="$repository/issues">$existing_issues</a>
+        </div>
+      </div>
+      <form class="feedback-form" action="$repository/issues/new" method="get" aria-labelledby="feedback-title">
+        <h3 id="feedback-title">$feedback_title</h3>
+        <label for="feedback-subject">$feedback_subject</label>
+        <input id="feedback-subject" name="title" dir="auto" required maxlength="120">
+        <label for="feedback-message">$feedback_message</label>
+        <textarea id="feedback-message" name="body" aria-describedby="feedback-hint" dir="auto" required maxlength="1200" rows="3"></textarea>
+        <p id="feedback-hint">$feedback_hint</p>
+        <button class="button button-primary" type="submit">$feedback_submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-width footer-layout">
+      <p>$footer_dev · <a href="$repository/blob/main/LICENSE">$license</a></p>
+      <a href="/$lang/">$footer_portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
