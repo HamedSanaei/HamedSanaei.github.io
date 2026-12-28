@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
-from md_reader_pages import MARKETPLACE, REPOSITORY, STABLE_VSIX, project_path, render_project_pages
+from md_reader_pages import MARKETPLACE, REPOSITORY, STABLE_VSIX, WINDOWS_INSTALLER, project_path, render_project_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("fa", "en", "de")
@@ -109,9 +109,10 @@ def check(root=ROOT):
         assert page.find("a", href=f"{REPOSITORY}/issues/new?template=feature_request.md")
         assert page.find("a", href=f"{REPOSITORY}/issues/new?template=bug_report.md")
         assert len(page.find("a", href=STABLE_VSIX)) == 2, f"Stable VSIX download buttons: {lang}"
+        assert len(page.find("a", href=WINDOWS_INSTALLER)) == 2, f"Windows installer download buttons: {lang}"
         assert len(page.find("a", href=MARKETPLACE)) == 2, f"Marketplace install buttons: {lang}"
         assert page.find("a", href=f"{REPOSITORY}/releases")
-        assert f"{REPOSITORY}/releases/download/v" not in text, f"Pinned download: {lang}"
+        assert f"{REPOSITORY}/releases/download/v" not in text.replace(WINDOWS_INSTALLER, ""), f"Unexpected pinned download: {lang}"
         assert page.find("p", id="marketplace-updates") and page.find("p", id="vsix-updates")
         assert "code --install-extension md-reader-rtl-hs-latest.vsix" in text
         for _, attrs in page.tags:

@@ -11,6 +11,7 @@ ASSETS = ROOT / "assets/md-reader-rtl"
 REPOSITORY = "https://github.com/HamedSanaei/md-reader-rtl"
 VSIX_FILENAME = "md-reader-rtl-hs-latest.vsix"
 STABLE_VSIX = f"{REPOSITORY}/releases/latest/download/{VSIX_FILENAME}"
+WINDOWS_INSTALLER = f"{REPOSITORY}/releases/download/v0.2.4/MdReaderRTL-0.2.4-win-x64-setup.exe"
 MARKETPLACE = "https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs"
 LOCALES = {"fa": "fa_IR", "en": "en_US"}
 
@@ -81,6 +82,6 @@ def render_project_pages(base):
             fa_current=' aria-current="page"' if lang == "fa" else "",
             structured_data=json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c"),
             repository=REPOSITORY, vsix=STABLE_VSIX, vsix_filename=VSIX_FILENAME,
-            marketplace=MARKETPLACE, sample_source=html.escape(sample),
+            marketplace=MARKETPLACE, windows_installer=WINDOWS_INSTALLER, sample_source=html.escape(sample),
         )
     return pages
