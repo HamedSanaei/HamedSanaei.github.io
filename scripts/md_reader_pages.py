@@ -11,7 +11,7 @@ ASSETS = ROOT / "assets/md-reader-rtl"
 REPOSITORY = "https://github.com/HamedSanaei/md-reader-rtl"
 VSIX_FILENAME = "md-reader-rtl-hs-latest.vsix"
 STABLE_VSIX = f"{REPOSITORY}/releases/latest/download/{VSIX_FILENAME}"
-WINDOWS_INSTALLER = f"{REPOSITORY}/releases/download/v0.2.4/MdReaderRTL-0.2.4-win-x64-setup.exe"
+WINDOWS_INSTALLER = f"{REPOSITORY}/releases/latest/download/MdReaderRTL-latest-win-x64-setup.exe"
 MARKETPLACE = "https://marketplace.visualstudio.com/items?itemName=HamedSanaei.md-reader-rtl-hs"
 LOCALES = {"fa": "fa_IR", "en": "en_US"}
 

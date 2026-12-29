@@ -112,7 +112,7 @@ def check(root=ROOT):
         assert len(page.find("a", href=WINDOWS_INSTALLER)) == 2, f"Windows installer download buttons: {lang}"
         assert len(page.find("a", href=MARKETPLACE)) == 2, f"Marketplace install buttons: {lang}"
         assert page.find("a", href=f"{REPOSITORY}/releases")
-        assert f"{REPOSITORY}/releases/download/v" not in text.replace(WINDOWS_INSTALLER, ""), f"Unexpected pinned download: {lang}"
+        assert f"{REPOSITORY}/releases/download/v" not in text, f"Unexpected pinned download: {lang}"
         assert page.find("p", id="marketplace-updates") and page.find("p", id="vsix-updates")
         assert "code --install-extension md-reader-rtl-hs-latest.vsix" in text
         for _, attrs in page.tags:
